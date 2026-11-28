@@ -1,0 +1,28 @@
+{
+    "name": "drupal/commerce_to_telegram",
+    "type": "drupal-module",
+    "description": "Sends new Drupal Commerce orders (and optionally Webform submissions) to a Telegram group or channel via a bot, with configurable message templates and tokens.",
+    "homepage": "https://github.com/Mmitekk/commerce_to_telegram",
+    "license": "GPL-2.0-or-later",
+    "keywords": [
+        "drupal",
+        "commerce",
+        "telegram",
+        "telegram-bot",
+        "notifications",
+        "webform"
+    ],
+    "require": {
+        "php": ">=8.1",
+        "drupal/core": "^10 || ^11",
+        "drupal/commerce": "^2.0 || ^3.0",
+        "drupal/token": "^1.0"
+    },
+    "suggest": {
+        "drupal/webform": "Optional: send Webform submissions to Telegram as well"
+    },
+    "support": {
+        "issues": "https://github.com/Mmitekk/commerce_to_telegram/issues",
+        "source": "https://github.com/Mmitekk/commerce_to_telegram"
+    }
+}
