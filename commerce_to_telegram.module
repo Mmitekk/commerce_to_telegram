@@ -125,7 +125,19 @@ function commerce_to_telegram_format_order_items($order): string {
       $quantity_label = rtrim(rtrim(number_format($quantity, 2, '.', ''), '0'), '.');
     }
     $total = $item->getTotalPrice();
-    $lines[] = sprintf('%s × %s — %s', $quantity_label, $item->getTitle(), $total ? $total->toString() : '');
+    $price_label = '';
+    if ($total) {
+      if (\Drupal::hasService('commerce_price.currency_formatter')) {
+        $price_label = \Drupal::service('commerce_price.currency_formatter')->format(
+          $total->getNumber(),
+          $total->getCurrencyCode()
+        );
+      }
+      else {
+        $price_label = (string) $total;
+      }
+    }
+    $lines[] = sprintf('%s × %s — %s', $quantity_label, $item->getTitle(), $price_label);
   }
   return implode("\n", $lines);
 }

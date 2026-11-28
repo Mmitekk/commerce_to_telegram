@@ -3,7 +3,7 @@
 [![Drupal](https://img.shields.io/badge/Drupal-10%20%7C%2011-0678BE?logo=drupal&logoColor=white)](https://www.drupal.org)
 [![Drupal Commerce](https://img.shields.io/badge/Commerce-2.x%20%7C%203.x-0678BE)](https://www.drupal.org/project/commerce)
 [![License](https://img.shields.io/badge/License-GPL--2.0--or--later-blue)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v1.0.5-brightgreen)](https://github.com/Mmitekk/commerce_to_telegram/releases/latest)
+[![Release](https://img.shields.io/badge/Release-v1.0.6-brightgreen)](https://github.com/Mmitekk/commerce_to_telegram/releases/latest)
 
 <p align="left">
   <img src="https://img.shields.io/badge/%F0%9F%87%B7%F0%9F%87%BA_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-active-0678BE?style=for-the-badge" alt="Русский">
@@ -94,7 +94,7 @@ Composer автоматически установит **последний ст
 
 ### Вручную
 
-1. Скачайте архив `commerce_to_telegram-1.0.5.zip` со страницы
+1. Скачайте архив `commerce_to_telegram-1.0.6.zip` со страницы
    [Releases](https://github.com/Mmitekk/commerce_to_telegram/releases/latest).
 2. Распакуйте в `web/modules/custom/` так, чтобы получился путь
    `web/modules/custom/commerce_to_telegram/commerce_to_telegram.info.yml`.
@@ -322,6 +322,9 @@ commerce_to_telegram/
 ```
 
 ## История версий
+
+### v1.0.6
+- **Исправлена фатальная ошибка при формировании позиций заказа**: в `Drupal\commerce_price\Price` нет метода `toString()`, из-за чего падал токен `[commerce_order:items_table]` с ошибкой `Call to undefined method Drupal\commerce_price\Price::toString()`. Теперь используется штатный сервис `commerce_price.currency_formatter` (с запасным приведением `(string) $total`).
 
 ### v1.0.5
 - **Совместимость с Drupal 11**: исправлен вызов `ConfigFormBase::__construct()` в `SettingsForm` (передача `$typed_config_manager` без `ArgumentCountError` в Drupal 11).
